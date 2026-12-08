@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shakti Rock Gym : audit SEO et rich snippets</title>
+<meta name="description" content="Mini audit SEO de shaktirockgym.com et 12 blocs de données structurées prêts à coller dans Squarespace. Décembre 2026.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c1d20">
+<meta property="og:title" content="Shakti Rock Gym : audit SEO et rich snippets">
+<meta property="og:description" content="Ce qu'il faut corriger sur shaktirockgym.com, et les 12 blocs JSON-LD à coller dans Squarespace.">
+<meta property="og:image" content="img/mur.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1d20'/%3E%3Crect x='6' y='13' width='20' height='7' fill='%23e2462f' transform='rotate(-8 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Report page, built with the taste rules that fit a document:
+   flat chalk ground, wall charcoal, one tape-red accent; Archivo wide 800 for titles,
+   Instrument Sans for text; the client's own photographs; square corners (a place);
+   one button style; hover lifts and presses; the hero enters once. */
+:root{
+  --bg:#f5f3ee;--surface:#ffffff;--ink:#1c1d20;--muted:#5b5d63;--line:#e0ddd5;
+  --wall:#1c1d20;--chalk:#f1efe9;--red:#e2462f;--yel:#f0b400;--grn:#1e8f55;--blu:#2459c9;
+  --code:#f0eee8;--wrap:1120px;--pad:max(5vw,20px);
+  --display:"Archivo",system-ui,sans-serif;--text:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--display);font-weight:800;font-stretch:112%;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px)}
+h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:28px}
+h3{font-size:20px;margin-bottom:12px;letter-spacing:0}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+
+/* Hero */
+.hero{background:var(--wall);color:var(--chalk);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(100svh,860px)}
+.hero-text{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(48px,7vw,96px) clamp(24px,4vw,64px) clamp(48px,7vw,96px) max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+.eyebrow{font:600 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#b9b7b0;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:9px;background:var(--red);transform:rotate(-8deg)}
+.hero .lede{font-size:19px;color:#cfcdc6;margin:0}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero .btn{align-self:flex-start}
+
+/* Entrance, once */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter] > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  [data-enter] > *:nth-child(2){animation-delay:.08s}
+  [data-enter] > *:nth-child(3){animation-delay:.16s}
+  [data-enter] > *:nth-child(4){animation-delay:.24s}
+  .hero-photo img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* Button: one style */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:0;background:var(--red);color:#fff;font:600 16px/1 var(--text);text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.btn .arr{transition:transform .18s ease}.btn:hover .arr{transform:translateY(2px)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:28px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:56px;font-weight:600;font-size:15px;text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 14px)/0 2px no-repeat;transition:background-size .25s ease}
+.nav a:hover{background-size:100% 2px}
+
+/* Sections */
+section{padding:clamp(64px,8vw,112px) 0}
+section + section{padding-top:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.stat{background:var(--surface);padding:26px 22px 24px;position:relative}
+.stat::before{content:"";position:absolute;left:22px;top:-5px;width:30px;height:10px;background:var(--c);transform:rotate(-7deg)}
+.stat b{display:block;font:800 clamp(34px,3.6vw,46px)/1 var(--display);font-stretch:112%;margin:10px 0 12px}
+.stat span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+
+ol.fix{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:0;border-top:2px solid var(--ink)}
+ol.fix li{counter-increment:f;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 20px;padding:26px 0;border-bottom:1px solid var(--line)}
+ol.fix li::before{content:counter(f,decimal-leading-zero);font:800 30px/1 var(--display);font-stretch:112%;color:var(--red);grid-row:span 2}
+ol.fix strong{font-size:19px;font-weight:600}
+ol.fix p{margin:0;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--surface);border:1px solid var(--line);padding:28px}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:.5em 0}.box li::marker{color:var(--red)}
+
+.snip-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin-bottom:40px}
+.snip-head figure{margin:0;position:relative;overflow:hidden;min-height:320px}
+.snip-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.snip-head figure:hover img{transform:scale(1.03)}
+.note{font-size:15px;color:var(--muted)}
+.snip{background:var(--surface);border:1px solid var(--line);margin-top:-1px;transition:background .18s ease}
+.snip summary{display:grid;grid-template-columns:48px 200px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:16px 20px;min-height:64px;cursor:pointer;list-style:none}
+.snip summary::-webkit-details-marker{display:none}
+.snip:hover{background:#fbfaf7}
+.num{font:800 15px/1 var(--display);color:#fff;background:var(--ink);padding:7px 0;text-align:center;transition:background .18s ease}
+.snip:hover .num,.snip[open] .num{background:var(--red)}
+.sn{font-weight:600}.sw{color:var(--muted);font-size:15px}
+.chev{width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s ease;justify-self:end}
+.snip[open] .chev{transform:rotate(225deg)}
+.snip-body{padding:0 20px 20px}
+.where{font-size:15px;color:var(--muted);margin:0 0 12px}
+.where code{background:var(--code);padding:2px 6px;font-size:13px}
+.bar{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ok{color:var(--grn);font-size:14px;font-weight:600}
+pre{margin:0;overflow:auto;max-height:440px;background:var(--code);padding:16px 18px;border-left:3px solid var(--red)}
+pre code{font-size:13px}
+
+footer{background:var(--wall);color:#bdbbb4;padding:48px 0;font-size:15px}
+footer p{margin:0 0 .4em}
+
+@media (max-width:960px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .snip summary{grid-template-columns:48px minmax(0,1fr) 20px}
+  .sw{grid-column:2/3;grid-row:2}
+}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-photo{aspect-ratio:16/10;order:-1}
+  .hero-text{padding:40px var(--pad) 48px}
+  .grid2,.snip-head{grid-template-columns:minmax(0,1fr)}
+  .snip-head figure{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  ol.fix li{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}
+  ol.fix li::before{font-size:22px}
+  table thead{display:none}
+  table tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}
+  table td{border:0;padding:3px 14px}
+  td:first-child{white-space:normal}
+  td[data-l]::before{content:attr(data-l) " : ";color:var(--muted);font-weight:500}
+  td:first-child::before{content:none}
+  .hero .btn,.bar .btn{width:100%;justify-content:center}
+  .bar{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#corriger">Aller au contenu</a>
+
+<header class="hero">
+  <div class="hero-text" data-enter>
+    <p class="eyebrow">shaktirockgym.com · Décembre 2026</p>
+    <h1>Mini audit SEO</h1>
+    <p class="lede">Analyse des 16 pages du site Squarespace, faite le 6 décembre 2026 : ce qu'il faut corriger en premier, puis 12 blocs de données structurées prêts à coller.</p>
+    <a class="btn" href="#snippets">Voir les 12 blocs à coller <span class="arr" aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-photo"><img src="img/mur.jpg" alt="Une grimpeuse sur le mur de bloc du Shakti, observée par d'autres grimpeurs" width="1500" height="844" fetchpriority="high"></div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#bref">En bref</a><a href="#corriger">À corriger d'abord</a><a href="#titres">Titres et descriptions</a><a href="#structure">Structure et images</a><a href="#indexation">Indexation et vitesse</a><a href="#snippets">Rich snippets</a>
+</div></nav>
+
+<main>
+<section id="bref"><div class="wrap">
+  <h2>Le site en quatre chiffres</h2>
+  <div class="stats">
+    <div class="stat" style="--c:var(--grn)"><b>100</b><span>Score SEO Lighthouse sur mobile. Titres, liens et indexation de base sont en ordre.</span></div>
+    <div class="stat" style="--c:var(--red)"><b>3</b><span>Infos qui se contredisent : les heures, le code postal, et un formulaire d'infolettre qui n'enregistre rien.</span></div>
+    <div class="stat" style="--c:var(--yel)"><b>130</b><span>Images sans texte alternatif, dont 42 des 44 de la page Photos.</span></div>
+    <div class="stat" style="--c:var(--yel)"><b>3,1 s</b><span>Pour afficher le contenu principal sur mobile. La cible est sous 2,5 s.</span></div>
+  </div>
+</div></section>
+
+<section id="corriger"><div class="wrap">
+  <h2>À corriger d'abord (1 à 2 h)</h2>
+  <ol class="fix">
+    <li><strong>Le formulaire d'infolettre n'enregistre rien</strong><p>Sur l'accueil et la page Tarifs, le bloc montre aux visiteurs le texte d'aide de Squarespace (« Ajoutez une option de stockage... »). Sans stockage, chaque inscription se perd. Il faut éditer le bloc et, dans l'onglet Stockage, le relier à Mailchimp ou à Squarespace Email Campaigns.</p></li>
+    <li><strong>Deux horaires différents</strong><p>Le pied de page dit lundi au vendredi de 8 h à 22 h, et fin de semaine de 10 h à 20 h. Les informations d'entreprise de Squarespace, que Google lit, disent lundi au vendredi de 10 h à 22 h, samedi de 10 h à 20 h et dimanche de 12 h à 20 h. Il faut confirmer le bon horaire et le mettre partout, fiche Google comprise. En attendant, les blocs suivent le pied de page.</p></li>
+    <li><strong>Deux codes postaux</strong><p>Le pied de page donne H2T 1B4, les informations d'entreprise H2T 1Y1, et les annuaires en ligne en ont trois autres. À vérifier auprès de Postes Canada. Les blocs utilisent H2T 1B4 ; si c'est l'autre, il faut le changer dans le bloc 00.</p></li>
+    <li><strong>Une faute dans le menu de toutes les pages</strong><p>« Remplissez le décharge » devrait être « Remplissez la décharge ».</p></li>
+    <li><strong>L'expérience de Guillaume Raymond</strong><p>L'accueil parle de 13 ans, la page Entraînements de 15 ans. Il faut choisir un chiffre.</p></li>
+  </ol>
+</div></section>
+
+<section id="titres"><div class="wrap">
+  <h2>Titres et descriptions</h2>
+  <table><thead><tr><th>Page</th><th>Problème</th><th>Proposition</th></tr></thead><tbody>
+    <tr><td>Accueil</td><td data-l="Problème">Le titre est seulement « Shakti Rock Gym »</td><td data-l="Proposition">Shakti Rock Gym : centre d'escalade de bloc à Montréal (Mile End)</td></tr>
+    <tr><td>Première visite</td><td data-l="Problème">Pas de description</td><td data-l="Proposition">Première visite au Shakti : aucune réservation ni expérience requise. Quoi apporter, sécurité, installations et semaine illimitée à 30 $.</td></tr>
+    <tr><td>Cartes-cadeaux</td><td data-l="Problème">Pas de description</td><td data-l="Proposition">Cartes-cadeaux Shakti Rock Gym envoyées par courriel tout de suite, valables sur tout, sans date d'expiration.</td></tr>
+    <tr><td>Tarifs</td><td data-l="Problème">Description qui mélange le français et l'anglais</td><td data-l="Proposition">Prix des entrées, cartes de 10 entrées, abonnements et locations. Semaine illimitée à 30 $, entrée lève-tôt à 13,05 $.</td></tr>
+    <tr><td>Enfants, Club</td><td data-l="Problème">Le nom apparaît deux fois : « | Shakti Rock Gym | Shakti Rock Gym »</td><td data-l="Proposition">Retirer « | Shakti Rock Gym » du titre SEO, Squarespace l'ajoute déjà</td></tr>
+    <tr><td>Blog</td><td data-l="Problème">Titre « Blog 1 », pas de description</td><td data-l="Proposition">Blog : Shakti Rock Gym, avec une description pour chaque article</td></tr>
+    <tr><td>Photos</td><td data-l="Problème">Titre « photos » en minuscule</td><td data-l="Proposition">Photos du gym</td></tr>
+  </tbody></table>
+</div></section>
+
+<section id="structure"><div class="wrap">
+  <h2>Structure et images</h2>
+  <div class="grid2">
+    <div class="box"><h3>Titres de page (H1)</h3><ul>
+      <li>Les pages À propos, Cartes-cadeaux et Boutique n'ont pas de H1. Il faut passer leur titre principal en Titre 1.</li>
+      <li>L'accueil a 3 H1, Tarifs en a 5, et le Calendrier en a plusieurs. On en garde un et on passe les autres en Titre 2.</li>
+      <li>Les témoignages de l'accueil sont des H2. Ils devraient être des citations.</li></ul></div>
+    <div class="box"><h3>Images</h3><ul>
+      <li>130 images n'ont pas de texte alternatif : 42 sur 44 dans Photos, 43 sur 45 dans Calendrier, 12 sur 14 sur l'accueil et 9 sur 11 dans Boutique.</li>
+      <li>Une description courte et concrète suffit, par exemple « Grimpeuse sur le mur de fissures du Shakti ».</li></ul></div>
+  </div>
+</div></section>
+
+<section id="indexation"><div class="wrap">
+  <h2>Indexation et vitesse</h2>
+  <div class="grid2">
+    <div class="box"><h3>Indexation</h3><ul>
+      <li><strong>Google ne voit pas la version anglaise.</strong> Weglot traduit dans le navigateur, sans adresse anglaise (/en donne une erreur 404) ni balise hreflang. Si la clientèle anglophone compte, il faut activer le mode sous-répertoire de Weglot (adresses en /en/).</li>
+      <li><strong>Le sitemap est encombré.</strong> 57 des 67 adresses sont des événements, dont des pages « FERMÉ », des événements passés et des adresses illisibles. On supprime les événements passés et on donne une adresse lisible aux événements récurrents.</li>
+      <li>La page /accueil double la page d'accueil. Le canonical est bon, mais on peut supprimer la page si elle ne sert pas.</li>
+      <li>Le fichier robots.txt laisse entrer Google et les robots d'IA, comme prévu.</li></ul></div>
+    <div class="box"><h3>Vitesse (mobile simulé, 4G)</h3><ul>
+      <li>Le contenu principal s'affiche en 3,1 s, dont 2,9 s à attendre le rendu (scripts et polices Squarespace, carrousel, calendrier). Le serveur, lui, répond en 0,1 s.</li>
+      <li>Pour gagner du temps : alléger l'accueil et en retirer le bloc calendrier.</li>
+      <li>La mise en page reste stable (CLS 0,06). Accessibilité 94, bonnes pratiques 77.</li>
+      <li>Google n'a pas encore de mesures de vrais visiteurs Chrome pour ce site. Ces chiffres viennent d'un test simulé.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="snippets"><div class="wrap">
+  <div class="snip-head">
+    <div>
+      <h2>Rich snippets : 12 blocs à coller dans Squarespace</h2>
+      <p>Le site n'a pour l'instant que les blocs que Squarespace génère seul, avec une description vide et les heures en conflit. Le premier lot, fait en mai 2026, n'a jamais été installé. Ces 12 blocs le remplacent. Ils décrivent le gym, les tarifs, les cours, le club, la boutique, la FAQ, l'histoire et les photos, et sont tous reliés entre eux.</p>
+      <p class="note">Pas d'étoiles d'avis : Google ne les affiche pas quand une entreprise publie elle-même ses avis. La FAQ n'aura pas d'encadré dans les résultats de Google, qui le réserve aux sites gouvernementaux et de santé, mais Google AI Overviews, ChatGPT et Perplexity la lisent. Après l'installation, il faut aussi aligner Paramètres &gt; Informations sur l'entreprise sur le code global. L'injection de code n'est pas offerte sur le forfait Squarespace de base.</p>
+    </div>
+    <figure><img src="img/grimpeuse.jpg" alt="Grimpeuse accrochée à une prise en dévers au Shakti" width="1000" height="1250" loading="lazy"></figure>
+  </div>
+<details class="snip">
+<summary><span class="num">00</span><span class="sn">Code global</span><span class="sw">Le gym, l&#x27;organisation et le site</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Paramètres &gt; Site web &gt; Avancé &gt; Injection de code &gt; En-tête</p>
+<div class="bar"><button type="button" class="btn" data-copy="c0">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c0"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;ExerciseGym&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+      &quot;name&quot;: &quot;Shakti Rock Gym&quot;,
+      &quot;alternateName&quot;: &quot;Shakti&quot;,
+      &quot;description&quot;: &quot;Salle d&#x27;escalade de bloc de quartier dans le Mile End, à Montréal. Premier gym de bloc commercial de Montréal, fondé en 2012 : plus de 100 problèmes du V0 au V12, Kilter Board, mur de fissures, cours privés, programmes pour enfants et club de compétition jeunesse.&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/&quot;,
+      &quot;telephone&quot;: &quot;+1-438-380-4848&quot;,
+      &quot;email&quot;: &quot;info@shaktirockgym.com&quot;,
+      &quot;image&quot;: [
+        &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/68af2b598855bf7fd374d0b9/1756310361493/mobile-banner.jpg&quot;
+      ],
+      &quot;logo&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/82b1ea4c-1eb3-4d31-b4ff-d72f1a9b6f1f/logo.png-2.webp&quot;,
+      &quot;priceRange&quot;: &quot;$&quot;,
+      &quot;currenciesAccepted&quot;: &quot;CAD&quot;,
+      &quot;address&quot;: {
+        &quot;@type&quot;: &quot;PostalAddress&quot;,
+        &quot;streetAddress&quot;: &quot;175, rue Saint-Viateur Est&quot;,
+        &quot;addressLocality&quot;: &quot;Montréal&quot;,
+        &quot;addressRegion&quot;: &quot;QC&quot;,
+        &quot;postalCode&quot;: &quot;H2T 1B4&quot;,
+        &quot;addressCountry&quot;: &quot;CA&quot;
+      },
+      &quot;hasMap&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Shakti+Rock+Gym+175+Saint-Viateur+Est+Montreal&quot;,
+      &quot;areaServed&quot;: {
+        &quot;@type&quot;: &quot;City&quot;,
+        &quot;name&quot;: &quot;Montréal&quot;
+      },
+      &quot;containedInPlace&quot;: {
+        &quot;@type&quot;: &quot;Place&quot;,
+        &quot;name&quot;: &quot;Mile End, Montréal&quot;
+      },
+      &quot;openingHoursSpecification&quot;: [
+        {
+          &quot;@type&quot;: &quot;OpeningHoursSpecification&quot;,
+          &quot;dayOfWeek&quot;: [
+            &quot;Monday&quot;,
+            &quot;Tuesday&quot;,
+            &quot;Wednesday&quot;,
+            &quot;Thursday&quot;,
+            &quot;Friday&quot;
+          ],
+          &quot;opens&quot;: &quot;08:00&quot;,
+          &quot;closes&quot;: &quot;22:00&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;OpeningHoursSpecification&quot;,
+          &quot;dayOfWeek&quot;: [
+            &quot;Saturday&quot;,
+            &quot;Sunday&quot;
+          ],
+          &quot;opens&quot;: &quot;10:00&quot;,
+          &quot;closes&quot;: &quot;20:00&quot;
+        }
+      ],
+      &quot;foundingDate&quot;: &quot;2012&quot;,
+      &quot;parentOrganization&quot;: {
+        &quot;@type&quot;: &quot;Organization&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;amenityFeature&quot;: [
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Kilter Board (Home Wall)&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Mur de fissures&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Campus board&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Rack à squats et poids libres&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Wi-Fi et espaces de travail&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Chiens admis en laisse&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Location de chaussures d&#x27;escalade&quot;,
+          &quot;value&quot;: true
+        },
+        {
+          &quot;@type&quot;: &quot;LocationFeatureSpecification&quot;,
+          &quot;name&quot;: &quot;Magnésie liquide seulement&quot;,
+          &quot;value&quot;: true
+        }
+      ],
+      &quot;isAccessibleForFree&quot;: false,
+      &quot;publicAccess&quot;: true,
+      &quot;sameAs&quot;: [
+        &quot;https://www.instagram.com/shaktirockgym/&quot;,
+        &quot;https://www.facebook.com/ShaktiRockGym/&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+      &quot;name&quot;: &quot;Shakti Rock Gym&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/&quot;,
+      &quot;logo&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/82b1ea4c-1eb3-4d31-b4ff-d72f1a9b6f1f/logo.png-2.webp&quot;
+      },
+      &quot;email&quot;: &quot;info@shaktirockgym.com&quot;,
+      &quot;telephone&quot;: &quot;+1-438-380-4848&quot;,
+      &quot;foundingDate&quot;: &quot;2012&quot;,
+      &quot;address&quot;: {
+        &quot;@type&quot;: &quot;PostalAddress&quot;,
+        &quot;streetAddress&quot;: &quot;175, rue Saint-Viateur Est&quot;,
+        &quot;addressLocality&quot;: &quot;Montréal&quot;,
+        &quot;addressRegion&quot;: &quot;QC&quot;,
+        &quot;postalCode&quot;: &quot;H2T 1B4&quot;,
+        &quot;addressCountry&quot;: &quot;CA&quot;
+      },
+      &quot;founder&quot;: [
+        {
+          &quot;@type&quot;: &quot;Person&quot;,
+          &quot;name&quot;: &quot;Philippe&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Person&quot;,
+          &quot;@id&quot;: &quot;https://shaktirockgym.com/#lacey-dumler&quot;,
+          &quot;name&quot;: &quot;Lacey Dumler&quot;,
+          &quot;jobTitle&quot;: &quot;Cofondatrice et copropriétaire&quot;,
+          &quot;worksFor&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        }
+      ],
+      &quot;sameAs&quot;: [
+        &quot;https://www.instagram.com/shaktirockgym/&quot;,
+        &quot;https://www.facebook.com/ShaktiRockGym/&quot;,
+        &quot;https://www.flickr.com/people/91794235@N03/&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/&quot;,
+      &quot;name&quot;: &quot;Shakti Rock Gym&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;publisher&quot;: {
+        &quot;@type&quot;: &quot;Organization&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      }
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">01</span><span class="sn">Accueil</span><span class="sw">La page d&#x27;accueil, reliée au gym</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c1">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c1"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/&quot;,
+      &quot;name&quot;: &quot;Centre d&#x27;escalade de bloc à Montréal | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Centre d&#x27;escalade de bloc à Montréal, au cœur du Mile End. Au service de la communauté locale depuis 2012.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/68af2b598855bf7fd374d0b9/1756310361493/mobile-banner.jpg&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      }
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">02</span><span class="sn">Tarifs</span><span class="sw">16 offres : entrées, cartes de 10, abonnements, locations</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/rates</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c2">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c2"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/rates#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/rates&quot;,
+      &quot;name&quot;: &quot;Tarifs | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Prix des entrées, cartes de 10 entrées, abonnements mensuels et annuels, et locations au Shakti Rock Gym, Montréal.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/66d61efd50eb9b560713926a/1725308673090/Untitled+design-4.png&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/rates#catalogue&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;OfferCatalog&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/rates#catalogue&quot;,
+      &quot;name&quot;: &quot;Tarifs Shakti Rock Gym&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Entrée lève-tôt&quot;,
+          &quot;price&quot;: &quot;13.05&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Du lundi au vendredi avant 14 h, jours fériés exclus.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Entrée journalière régulière&quot;,
+          &quot;price&quot;: &quot;20.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Entrée journalière étudiante&quot;,
+          &quot;price&quot;: &quot;15.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Entrée journalière, 13 ans et moins&quot;,
+          &quot;price&quot;: &quot;10.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Semaine illimitée (découverte)&quot;,
+          &quot;price&quot;: &quot;30.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;7 jours d&#x27;escalade illimitée, location de chaussures incluse.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;10 entrées régulières&quot;,
+          &quot;price&quot;: &quot;160.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;16 $ l&#x27;entrée.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;10 entrées étudiantes&quot;,
+          &quot;price&quot;: &quot;135.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;13,50 $ l&#x27;entrée.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;10 entrées, 13 ans et moins&quot;,
+          &quot;price&quot;: &quot;90.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;9 $ l&#x27;entrée.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Abonnement annuel prépayé régulier&quot;,
+          &quot;price&quot;: &quot;850.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Payable en un ou deux versements. Suspension possible pour 5 $/mois, 2 entrées invitées gratuites par mois.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Abonnement annuel prépayé étudiant&quot;,
+          &quot;price&quot;: &quot;725.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Payable en un ou deux versements. Suspension possible pour 5 $/mois, 2 entrées invitées gratuites par mois.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Abonnement mensuel régulier&quot;,
+          &quot;price&quot;: &quot;80.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Prélèvement automatique le 4 du mois, sans frais d&#x27;inscription ni de gel.&quot;,
+          &quot;priceSpecification&quot;: {
+            &quot;@type&quot;: &quot;UnitPriceSpecification&quot;,
+            &quot;price&quot;: &quot;80.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;,
+            &quot;unitText&quot;: &quot;MON&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Abonnement mensuel étudiant&quot;,
+          &quot;price&quot;: &quot;70.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Prélèvement automatique le 4 du mois, sans frais d&#x27;inscription ni de gel.&quot;,
+          &quot;priceSpecification&quot;: {
+            &quot;@type&quot;: &quot;UnitPriceSpecification&quot;,
+            &quot;price&quot;: &quot;70.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;,
+            &quot;unitText&quot;: &quot;MON&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Abonnement mensuel, 13 ans et moins&quot;,
+          &quot;price&quot;: &quot;45.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Prélèvement automatique le 4 du mois, sans frais d&#x27;inscription ni de gel.&quot;,
+          &quot;priceSpecification&quot;: {
+            &quot;@type&quot;: &quot;UnitPriceSpecification&quot;,
+            &quot;price&quot;: &quot;45.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;,
+            &quot;unitText&quot;: &quot;MON&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Location de chaussures d&#x27;escalade&quot;,
+          &quot;price&quot;: &quot;5.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Location de crash pad, membre&quot;,
+          &quot;price&quot;: &quot;15.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Par jour.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Location de crash pad, non-membre&quot;,
+          &quot;price&quot;: &quot;30.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Par jour.&quot;
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Tarifs&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/rates&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">03</span><span class="sn">Cartes-cadeaux</span><span class="sw">Les 5 questions sur les cartes-cadeaux</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/cartes-cadeau</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c3">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c3"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/cartes-cadeau#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/cartes-cadeau&quot;,
+      &quot;name&quot;: &quot;Cartes-cadeaux | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Offrez l&#x27;escalade : cartes-cadeaux Shakti Rock Gym envoyées par courriel tout de suite, valables sur tout et sans date d&#x27;expiration.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/66d615b6fe219b1da8182f40/1725306294897/Untitled+design-3.png&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/cartes-cadeau#faq&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Quand la carte-cadeau arrive-t-elle?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Tout de suite. Elle est envoyée par courriel dès que la commande est terminée, parfait pour un cadeau de dernière minute. Vous pouvez aussi vous l&#x27;envoyer à vous-même pour l&#x27;imprimer ou la transférer plus tard.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Comment utiliser la carte-cadeau?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Présentez-la à l&#x27;accueil, sur votre téléphone ou imprimée. L&#x27;équipe entre le code et déduit le montant de votre achat.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Qu&#x27;est-ce que je peux acheter avec la carte-cadeau?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Tout ce qui est offert à l&#x27;accueil : entrées à la journée, cartes de 10 entrées, abonnements, location de souliers, cours et équipement.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Dois-je dépenser toute la carte-cadeau en une seule fois?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Non. Le solde restant demeure sur la carte pour votre prochaine visite.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;La carte-cadeau expire-t-elle?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Jamais.&quot;
+          }
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Cartes-cadeaux&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/cartes-cadeau&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">04</span><span class="sn">Cours</span><span class="sw">Le cours privé à 55 $ et les 3 entraîneuses</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-classes</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c4">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c4"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-classes#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/climbing-classes&quot;,
+      &quot;name&quot;: &quot;Cours d&#x27;escalade privés à Montréal | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Cours privés d&#x27;escalade de bloc pour adultes, du débutant à l&#x27;avancé : 1 heure de technique, accès au gym et location de chaussures inclus.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/66d61a9548f39169ea1210fd/1725307545160/cours+de+technique.jpg&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-classes#service&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Service&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-classes#service&quot;,
+      &quot;name&quot;: &quot;Cours privé de technique d&#x27;escalade de bloc&quot;,
+      &quot;serviceType&quot;: &quot;Cours d&#x27;escalade&quot;,
+      &quot;description&quot;: &quot;1 heure d&#x27;enseignement des techniques de bloc, adapté à votre niveau. Le prix comprend l&#x27;accès au gym et la location de chaussures si nécessaire.&quot;,
+      &quot;provider&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;areaServed&quot;: {
+        &quot;@type&quot;: &quot;City&quot;,
+        &quot;name&quot;: &quot;Montréal&quot;
+      },
+      &quot;offers&quot;: {
+        &quot;@type&quot;: &quot;Offer&quot;,
+        &quot;name&quot;: &quot;Cours privé de technique (1 h), plus taxes&quot;,
+        &quot;price&quot;: &quot;55.00&quot;,
+        &quot;priceCurrency&quot;: &quot;CAD&quot;,
+        &quot;seller&quot;: {
+          &quot;@type&quot;: &quot;ExerciseGym&quot;,
+          &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+          &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+        },
+        &quot;url&quot;: &quot;https://calendly.com/coachlacey/escalade&quot;
+      },
+      &quot;hasOfferCatalog&quot;: {
+        &quot;@type&quot;: &quot;OfferCatalog&quot;,
+        &quot;name&quot;: &quot;Cours par entraîneuse&quot;,
+        &quot;itemListElement&quot;: [
+          {
+            &quot;@type&quot;: &quot;Offer&quot;,
+            &quot;name&quot;: &quot;Technique pour débutant·es avec Camille Butzbach&quot;,
+            &quot;url&quot;: &quot;https://calendly.com/coachlacey/cours-prive-camille&quot;,
+            &quot;price&quot;: &quot;55.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;
+          },
+          {
+            &quot;@type&quot;: &quot;Offer&quot;,
+            &quot;name&quot;: &quot;Technique pour débutant·es avec Lacey Dumler&quot;,
+            &quot;url&quot;: &quot;https://calendly.com/coachlacey/escalade&quot;,
+            &quot;price&quot;: &quot;55.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;
+          },
+          {
+            &quot;@type&quot;: &quot;Offer&quot;,
+            &quot;name&quot;: &quot;Technique intermédiaire à avancée avec Agatha Farrell&quot;,
+            &quot;url&quot;: &quot;https://calendly.com/coachlacey/cours-prive-agatha&quot;,
+            &quot;price&quot;: &quot;55.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;
+          }
+        ]
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Person&quot;,
+      &quot;name&quot;: &quot;Camille Butzbach&quot;,
+      &quot;jobTitle&quot;: &quot;Entraîneuse, technique pour débutant·es&quot;,
+      &quot;knowsLanguage&quot;: [
+        &quot;fr&quot;,
+        &quot;es&quot;,
+        &quot;en&quot;
+      ],
+      &quot;worksFor&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Person&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#lacey-dumler&quot;,
+      &quot;name&quot;: &quot;Lacey Dumler&quot;,
+      &quot;jobTitle&quot;: &quot;Cofondatrice et copropriétaire&quot;,
+      &quot;worksFor&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Person&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#agatha-farrell&quot;,
+      &quot;name&quot;: &quot;Agatha Farrell&quot;,
+      &quot;jobTitle&quot;: &quot;Entraîneuse-chef jeunesse&quot;,
+      &quot;worksFor&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;description&quot;: &quot;Grimpeuse depuis l&#x27;âge de 7 ans, en compétition de haut niveau à travers le Canada dès 15 ans. Son coaching met l&#x27;accent sur la technique et le mouvement.&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Cours et entraînements&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Cours&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-classes&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">05</span><span class="sn">Entraînements</span><span class="sw">Le coaching avec Guillaume Raymond</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-training</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c5">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c5"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-training#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;,
+      &quot;name&quot;: &quot;Coach et entraînement d&#x27;escalade à Montréal | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Entraînement physique spécifique à l&#x27;escalade avec Guillaume Raymond, kinésiologue spécialisé en performance en escalade.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/66d611ab1e0b2a09eaabc5f1/1725305259194/IMG_0813-2.jpg&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-training#service&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Service&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-training#service&quot;,
+      &quot;name&quot;: &quot;Entraînement physique pour grimpeurs et grimpeuses&quot;,
+      &quot;serviceType&quot;: &quot;Coaching d&#x27;escalade&quot;,
+      &quot;description&quot;: &quot;Programme d&#x27;entraînement pour grimpeurs de tous niveaux : développer la force, prévenir les blessures et dépasser ses limites.&quot;,
+      &quot;provider&quot;: {
+        &quot;@type&quot;: &quot;Person&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#guillaume-raymond&quot;,
+        &quot;name&quot;: &quot;Guillaume Raymond&quot;,
+        &quot;jobTitle&quot;: &quot;Kinésiologue, spécialiste de la performance en escalade&quot;,
+        &quot;description&quot;: &quot;Kinésiologue avec plus de 15 ans d&#x27;expérience dans l&#x27;entraînement de grimpeurs et grimpeuses.&quot;,
+        &quot;worksFor&quot;: {
+          &quot;@type&quot;: &quot;ExerciseGym&quot;,
+          &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+          &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+        }
+      },
+      &quot;areaServed&quot;: {
+        &quot;@type&quot;: &quot;City&quot;,
+        &quot;name&quot;: &quot;Montréal&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Cours et entraînements&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Entraînements&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">06</span><span class="sn">Enfants</span><span class="sw">2 groupes, leurs horaires, 384 $ la session</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-for-kids</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c6">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c6"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-for-kids#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/climbing-for-kids&quot;,
+      &quot;name&quot;: &quot;Cours d&#x27;escalade pour enfants à Montréal | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Cours d&#x27;escalade récréatifs pour enfants de 9 à 15 ans au Mile End, Montréal. Sessions de 8 semaines, groupes de 3 à 6 jeunes, aucune expérience requise.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/6a736d728d7a8a3a291672f5/1785949554448/IMG_1684.jpeg&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-for-kids#cours&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Course&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-for-kids#cours&quot;,
+      &quot;name&quot;: &quot;Cours d&#x27;escalade pour enfants (programme récréatif)&quot;,
+      &quot;description&quot;: &quot;Programme récréatif de 8 semaines pour jeunes grimpeurs : technique, plaisir et amitiés, sans pression de compétition. Inclut 3 heures d&#x27;entraînement par semaine, un abonnement illimité au gym, un t-shirt Shakti et une compétition amicale. Rabais de 10 % pour le 2e enfant et de 20 % pour le 3e.&quot;,
+      &quot;provider&quot;: {
+        &quot;@type&quot;: &quot;Organization&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;image&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/6a736d728d7a8a3a291672f5/1785949554448/IMG_1684.jpeg&quot;,
+      &quot;offers&quot;: {
+        &quot;@type&quot;: &quot;Offer&quot;,
+        &quot;price&quot;: &quot;384.00&quot;,
+        &quot;priceCurrency&quot;: &quot;CAD&quot;,
+        &quot;category&quot;: &quot;Paid&quot;,
+        &quot;description&quot;: &quot;Session complète de 8 semaines.&quot;
+      },
+      &quot;hasCourseInstance&quot;: [
+        {
+          &quot;@type&quot;: &quot;CourseInstance&quot;,
+          &quot;name&quot;: &quot;Groupe 1 : 9 à 12 ans&quot;,
+          &quot;courseMode&quot;: &quot;Onsite&quot;,
+          &quot;location&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;instructor&quot;: {
+            &quot;@type&quot;: &quot;Person&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#agatha-farrell&quot;,
+            &quot;name&quot;: &quot;Agatha Farrell&quot;,
+            &quot;jobTitle&quot;: &quot;Entraîneuse-chef jeunesse&quot;,
+            &quot;worksFor&quot;: {
+              &quot;@type&quot;: &quot;ExerciseGym&quot;,
+              &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+              &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+            },
+            &quot;description&quot;: &quot;Grimpeuse depuis l&#x27;âge de 7 ans, en compétition de haut niveau à travers le Canada dès 15 ans. Son coaching met l&#x27;accent sur la technique et le mouvement.&quot;
+          },
+          &quot;courseSchedule&quot;: {
+            &quot;@type&quot;: &quot;Schedule&quot;,
+            &quot;byDay&quot;: [
+              &quot;https://schema.org/Monday&quot;,
+              &quot;https://schema.org/Thursday&quot;
+            ],
+            &quot;startTime&quot;: &quot;17:00&quot;,
+            &quot;endTime&quot;: &quot;18:30&quot;,
+            &quot;repeatFrequency&quot;: &quot;P1W&quot;,
+            &quot;repeatCount&quot;: 16,
+            &quot;scheduleTimezone&quot;: &quot;America/Toronto&quot;
+          },
+          &quot;courseWorkload&quot;: &quot;PT3H&quot;,
+          &quot;audience&quot;: {
+            &quot;@type&quot;: &quot;PeopleAudience&quot;,
+            &quot;suggestedMinAge&quot;: 9,
+            &quot;suggestedMaxAge&quot;: 12
+          },
+          &quot;offers&quot;: {
+            &quot;@type&quot;: &quot;Offer&quot;,
+            &quot;price&quot;: &quot;384.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;,
+            &quot;category&quot;: &quot;Paid&quot;,
+            &quot;url&quot;: &quot;https://buy.stripe.com/14A6oGfTq8d652c2QL8bS0a&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;CourseInstance&quot;,
+          &quot;name&quot;: &quot;Groupe 2 : 11 à 15 ans&quot;,
+          &quot;courseMode&quot;: &quot;Onsite&quot;,
+          &quot;location&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;instructor&quot;: {
+            &quot;@type&quot;: &quot;Person&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#agatha-farrell&quot;,
+            &quot;name&quot;: &quot;Agatha Farrell&quot;,
+            &quot;jobTitle&quot;: &quot;Entraîneuse-chef jeunesse&quot;,
+            &quot;worksFor&quot;: {
+              &quot;@type&quot;: &quot;ExerciseGym&quot;,
+              &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+              &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+            },
+            &quot;description&quot;: &quot;Grimpeuse depuis l&#x27;âge de 7 ans, en compétition de haut niveau à travers le Canada dès 15 ans. Son coaching met l&#x27;accent sur la technique et le mouvement.&quot;
+          },
+          &quot;courseSchedule&quot;: {
+            &quot;@type&quot;: &quot;Schedule&quot;,
+            &quot;byDay&quot;: [
+              &quot;https://schema.org/Monday&quot;,
+              &quot;https://schema.org/Thursday&quot;
+            ],
+            &quot;startTime&quot;: &quot;18:45&quot;,
+            &quot;endTime&quot;: &quot;20:15&quot;,
+            &quot;repeatFrequency&quot;: &quot;P1W&quot;,
+            &quot;repeatCount&quot;: 16,
+            &quot;scheduleTimezone&quot;: &quot;America/Toronto&quot;
+          },
+          &quot;courseWorkload&quot;: &quot;PT3H&quot;,
+          &quot;audience&quot;: {
+            &quot;@type&quot;: &quot;PeopleAudience&quot;,
+            &quot;suggestedMinAge&quot;: 11,
+            &quot;suggestedMaxAge&quot;: 15
+          },
+          &quot;offers&quot;: {
+            &quot;@type&quot;: &quot;Offer&quot;,
+            &quot;price&quot;: &quot;384.00&quot;,
+            &quot;priceCurrency&quot;: &quot;CAD&quot;,
+            &quot;category&quot;: &quot;Paid&quot;,
+            &quot;url&quot;: &quot;https://buy.stripe.com/5kQ8wObDa0KE1Q062X8bS0b&quot;
+          }
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Cours et entraînements&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Enfants&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-for-kids&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">07</span><span class="sn">Club de compétition</span><span class="sw">La saison 2026-2027, complète</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/clubescalade</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c7">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c7"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/clubescalade#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/clubescalade&quot;,
+      &quot;name&quot;: &quot;Club de compétition d&#x27;escalade jeunesse à Montréal | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Club de compétition d&#x27;escalade pour jeunes de 9 à 18 ans au Mile End, Montréal. Saison de 16 semaines, 6 heures d&#x27;entraînement par semaine, ouvert à tous les niveaux.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/66d615b6fe219b1da8182f40/1725306294897/Untitled+design-3.png&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/clubescalade#club&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Course&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/clubescalade#club&quot;,
+      &quot;name&quot;: &quot;Club de compétition d&#x27;escalade jeunesse, saison 2026-2027&quot;,
+      &quot;description&quot;: &quot;Entraînement structuré pour jeunes grimpeurs qui veulent pousser leur pratique plus loin, sans expérience de compétition requise. Inclut 6 heures d&#x27;entraînement par semaine, un abonnement illimité, un t-shirt Shakti, 2 compétitions amicales et l&#x27;adhésion à la FQME.&quot;,
+      &quot;provider&quot;: {
+        &quot;@type&quot;: &quot;Organization&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;offers&quot;: {
+        &quot;@type&quot;: &quot;Offer&quot;,
+        &quot;price&quot;: &quot;387.00&quot;,
+        &quot;priceCurrency&quot;: &quot;CAD&quot;,
+        &quot;category&quot;: &quot;Paid&quot;,
+        &quot;availability&quot;: &quot;https://schema.org/SoldOut&quot;,
+        &quot;priceSpecification&quot;: {
+          &quot;@type&quot;: &quot;UnitPriceSpecification&quot;,
+          &quot;price&quot;: &quot;387.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;unitText&quot;: &quot;MON&quot;,
+          &quot;billingDuration&quot;: &quot;P4M&quot;
+        },
+        &quot;url&quot;: &quot;https://forms.gle/VfmKGMLorArtvRez7&quot;
+      },
+      &quot;hasCourseInstance&quot;: [
+        {
+          &quot;@type&quot;: &quot;CourseInstance&quot;,
+          &quot;name&quot;: &quot;Groupe 1 : 9 à 12 ans&quot;,
+          &quot;courseMode&quot;: &quot;Onsite&quot;,
+          &quot;location&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;instructor&quot;: {
+            &quot;@type&quot;: &quot;Person&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#agatha-farrell&quot;,
+            &quot;name&quot;: &quot;Agatha Farrell&quot;,
+            &quot;jobTitle&quot;: &quot;Entraîneuse-chef jeunesse&quot;,
+            &quot;worksFor&quot;: {
+              &quot;@type&quot;: &quot;ExerciseGym&quot;,
+              &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+              &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+            },
+            &quot;description&quot;: &quot;Grimpeuse depuis l&#x27;âge de 7 ans, en compétition de haut niveau à travers le Canada dès 15 ans. Son coaching met l&#x27;accent sur la technique et le mouvement.&quot;
+          },
+          &quot;startDate&quot;: &quot;2026-09-14&quot;,
+          &quot;endDate&quot;: &quot;2027-01-15&quot;,
+          &quot;courseWorkload&quot;: &quot;PT6H&quot;,
+          &quot;courseSchedule&quot;: {
+            &quot;@type&quot;: &quot;Schedule&quot;,
+            &quot;byDay&quot;: [
+              &quot;https://schema.org/Monday&quot;,
+              &quot;https://schema.org/Saturday&quot;
+            ],
+            &quot;repeatFrequency&quot;: &quot;P1W&quot;,
+            &quot;scheduleTimezone&quot;: &quot;America/Toronto&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;CourseInstance&quot;,
+          &quot;name&quot;: &quot;Groupe 2 : 13 ans et plus&quot;,
+          &quot;courseMode&quot;: &quot;Onsite&quot;,
+          &quot;location&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;instructor&quot;: {
+            &quot;@type&quot;: &quot;Person&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#agatha-farrell&quot;,
+            &quot;name&quot;: &quot;Agatha Farrell&quot;,
+            &quot;jobTitle&quot;: &quot;Entraîneuse-chef jeunesse&quot;,
+            &quot;worksFor&quot;: {
+              &quot;@type&quot;: &quot;ExerciseGym&quot;,
+              &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+              &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+            },
+            &quot;description&quot;: &quot;Grimpeuse depuis l&#x27;âge de 7 ans, en compétition de haut niveau à travers le Canada dès 15 ans. Son coaching met l&#x27;accent sur la technique et le mouvement.&quot;
+          },
+          &quot;startDate&quot;: &quot;2026-09-14&quot;,
+          &quot;endDate&quot;: &quot;2027-01-15&quot;,
+          &quot;courseWorkload&quot;: &quot;PT6H&quot;,
+          &quot;courseSchedule&quot;: {
+            &quot;@type&quot;: &quot;Schedule&quot;,
+            &quot;byDay&quot;: [
+              &quot;https://schema.org/Wednesday&quot;,
+              &quot;https://schema.org/Saturday&quot;
+            ],
+            &quot;repeatFrequency&quot;: &quot;P1W&quot;,
+            &quot;scheduleTimezone&quot;: &quot;America/Toronto&quot;
+          }
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Cours et entraînements&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Club de compétition&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/clubescalade&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">08</span><span class="sn">Boutique</span><span class="sw">Les produits et les prix affichés</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-gear</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c8">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c8"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;CollectionPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-gear#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/climbing-gear&quot;,
+      &quot;name&quot;: &quot;Équipement d&#x27;escalade à Montréal | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Chaussures d&#x27;escalade, magnésie liquide (aussi en vrac), gants de fissure, ruban, brosses et location de crash pads, en vente à l&#x27;accueil du Shakti Rock Gym.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/68af2bba5620433e1a54f877/1756310458451/unsplash-image-_iKB1TWkSpg.jpg&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-gear#produits&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;ItemList&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/climbing-gear#produits&quot;,
+      &quot;name&quot;: &quot;Équipement en vente au Shakti Rock Gym&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Ô Les Mains craie liquide 200 ml&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Ô Les Mains craie liquide en vrac&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Sea Grip craie liquide 50 ml&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 4,
+          &quot;name&quot;: &quot;Sea Grip craie liquide 300 ml&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 5,
+          &quot;name&quot;: &quot;Chaussures Tenaya Tanta&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 6,
+          &quot;name&quot;: &quot;Chaussures Tenaya Mastia&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 7,
+          &quot;name&quot;: &quot;Gants de fissure Black Diamond Crack Gloves (suède)&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 8,
+          &quot;name&quot;: &quot;Gants de fissure Outdoor Research Splitter&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 9,
+          &quot;name&quot;: &quot;Location de crash pad&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 10,
+          &quot;name&quot;: &quot;Cartes-cadeaux&quot;
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;OfferCatalog&quot;,
+      &quot;name&quot;: &quot;Prix affichés en boutique&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Gants de fissure Black Diamond Crack Gloves (suède)&quot;,
+          &quot;price&quot;: &quot;55.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Gants de fissure Outdoor Research Splitter&quot;,
+          &quot;price&quot;: &quot;45.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Magnésie liquide en vrac, par ml&quot;,
+          &quot;price&quot;: &quot;0.05&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Remplissage de votre propre contenant à l&#x27;accueil.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Location de crash pad, membre&quot;,
+          &quot;price&quot;: &quot;15.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Par jour.&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;Offer&quot;,
+          &quot;name&quot;: &quot;Location de crash pad, non-membre&quot;,
+          &quot;price&quot;: &quot;30.00&quot;,
+          &quot;priceCurrency&quot;: &quot;CAD&quot;,
+          &quot;seller&quot;: {
+            &quot;@type&quot;: &quot;ExerciseGym&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          },
+          &quot;description&quot;: &quot;Par jour.&quot;
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Cours et entraînements&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-training&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Boutique&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/climbing-gear&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">09</span><span class="sn">Première visite</span><span class="sw">Les 9 questions de la FAQ</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/faq</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c9">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c9"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;WebPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/faq#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/faq&quot;,
+      &quot;name&quot;: &quot;Première visite et FAQ | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Tout pour une première visite au Shakti Rock Gym : aucune réservation ni expérience requise, quoi apporter, sécurité en bloc, installations, cotation et chiens admis.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/68ff8acc33288c43fc37574c/1761577676775/IMG_0271.JPG&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/faq#faq&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Puis-je grimper à Shakti si je n&#x27;ai jamais fait d&#x27;escalade?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Absolument. Aucune expérience ni formation n&#x27;est requise. À votre arrivée, l&#x27;équipe à l&#x27;accueil vous explique comment utiliser la salle et chuter en sécurité, vous prête des chaussures au besoin et vous aide à démarrer. Des cours privés pour débutants sont aussi offerts.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Dois-je réserver avant de venir grimper?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Aucune réservation n&#x27;est requise : si le gym est ouvert, vous êtes les bienvenus. Seuls les cours privés se réservent à l&#x27;avance.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Que dois-je apporter pour grimper au Shakti?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Des vêtements confortables que vous n&#x27;avez pas peur de salir, une bouteille d&#x27;eau et un esprit ouvert. Il faut des chaussures d&#x27;escalade (location possible) et de la magnésie. Shakti utilise uniquement de la magnésie liquide pour garder l&#x27;air propre ; on peut vous en prêter, vous en vendre ou remplir votre propre contenant en vrac.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Qu&#x27;est-ce que le bloc?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Le bloc est une forme d&#x27;escalade sans corde ni harnais, sur des murs peu élevés au-dessus de gros tapis. Il met l&#x27;accent sur la force, la technique, la puissance et la résolution de problèmes. Shakti propose en tout temps plus de 100 problèmes, dont au moins 20 pour débutants.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Le bloc est-il sécuritaire?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;L&#x27;escalade comporte des risques, mais les blessures sérieuses sont rares. Toutes les zones d&#x27;atterrissage sont couvertes de tapis de qualité. Un bon échauffement, apprendre à bien tomber et connaître ses limites sont essentiels, tout comme éviter de rester sur les tapis où quelqu&#x27;un pourrait tomber.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Quelles sont les installations du Shakti?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Premier gym de bloc commercial à Montréal, fondé en 2012, avec des murs entièrement reconstruits en 2025. Environ 3000 pi², plus de 100 voies du V0 au V12, une mezzanine de 12 pieds et un mur principal de 18 pieds, un Kilter Board, un mur de fissures, un campus board, de l&#x27;équipement d&#x27;entraînement, des collations et des espaces de travail avec Wi-Fi.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Est-ce que Shakti est plus difficile que les autres gyms?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Oui, un peu : la cotation de Shakti est alignée sur les cotations extérieures. Un V0 correspond à environ 5.9 et un V1 à 5.10c en escalade avec corde. Le gym reste accueillant pour les débutants.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Les chiens sont-ils admis au Shakti?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Oui, s&#x27;ils sont à l&#x27;aise dans un environnement animé, tenus en laisse, hors des tapis, propres, sociables et sous contrôle en tout temps.&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Y a-t-il une offre pour essayer le Shakti?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Oui : une semaine d&#x27;escalade illimitée pour 30 $, location de chaussures incluse.&quot;
+          }
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Découvrir&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/faq&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Première visite&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/faq&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">10</span><span class="sn">Notre histoire</span><span class="sw">Les fondateurs, 2012, les valeurs</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/about-us</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c10">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c10"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;AboutPage&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/about-us#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/about-us&quot;,
+      &quot;name&quot;: &quot;Notre histoire | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;L&#x27;histoire du Shakti : une petite salle de bloc de quartier fondée en 2012 dans le Mile End par Philippe et Lacey, inspirée des salles communautaires de Séoul.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;Organization&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/60db436380e9461df547745b/1624982386555/IMG_0054.jpg&quot;
+      },
+      &quot;mainEntity&quot;: {
+        &quot;@type&quot;: &quot;Organization&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      }
+    },
+    {
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;description&quot;: &quot;Petite salle de bloc communautaire fondée en 2012 à Montréal par Philippe et Lacey, qui se sont rencontrés en enseignant l&#x27;anglais en Corée du Sud. Valeurs : santé communautaire, simplicité, sobriété et entraide.&quot;,
+      &quot;knowsAbout&quot;: [
+        &quot;Escalade de bloc&quot;,
+        &quot;Escalade de fissure&quot;,
+        &quot;Entraînement en escalade&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Découvrir&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/faq&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Notre histoire&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/about-us&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+<details class="snip">
+<summary><span class="num">11</span><span class="sn">Photos</span><span class="sw">La galerie de 20 photos</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/photos</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="bar"><button type="button" class="btn" data-copy="c11">Copier le code</button><span class="ok" aria-live="polite"></span></div>
+<pre id="c11"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;ImageGallery&quot;,
+      &quot;@id&quot;: &quot;https://shaktirockgym.com/photos#webpage&quot;,
+      &quot;url&quot;: &quot;https://shaktirockgym.com/photos&quot;,
+      &quot;name&quot;: &quot;Photos du gym | Shakti Rock Gym&quot;,
+      &quot;description&quot;: &quot;Photos du Shakti Rock Gym, salle d&#x27;escalade de bloc du Mile End à Montréal : un lieu où petits et grands peuvent jouer.&quot;,
+      &quot;inLanguage&quot;: &quot;fr-CA&quot;,
+      &quot;isPartOf&quot;: {
+        &quot;@type&quot;: &quot;WebSite&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#website&quot;
+      },
+      &quot;about&quot;: {
+        &quot;@type&quot;: &quot;ExerciseGym&quot;,
+        &quot;@id&quot;: &quot;https://shaktirockgym.com/#gym&quot;,
+        &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+      },
+      &quot;primaryImageOfPage&quot;: {
+        &quot;@type&quot;: &quot;ImageObject&quot;,
+        &quot;url&quot;: &quot;https://static1.squarespace.com/static/5efa1c69b4bc435e60a1657c/t/698787c6d969c935e4d3ec5a/1770489798198/IMG_7414.jpeg&quot;
+      },
+      &quot;image&quot;: [
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/017cafb6-2143-4fa1-aec0-6c9ca9c37d98/IMG_0377+2.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/01b5cb3f-d3e7-4d0d-bac6-e3befe13e9e9/IMG_1767.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/0546cea6-d6d0-4885-aa0a-51bd26adba50/IMG_0988.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/11124883-4f12-4736-b07f-a374c7675ef1/IMG_0293.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/125658d0-007f-4ae4-a216-19d027688e3d/DSCF3828.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/184e4065-2fb4-473e-a430-7fc373ee09ae/IMG_0287.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/24dfb45a-28fb-4691-9781-2cbafc88e7ea/IMG_9266.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/2e76252a-da43-411f-aa20-1280177260c0/IMG_0974.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/2fd3ebb0-a210-4152-aeeb-f680ee0052e3/IMG_2282.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/30f19509-eab1-412d-875c-a8bc38d306d2/IMG_0290.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/31239286-9b2b-43db-bc3f-35eff6f649b3/IMG_9421.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/31d3b4f4-6b58-480b-b4fb-76bb65897273/IMG_7361.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/3a4059e4-eef4-4b36-9397-99b09e81c9bf/IMG_0217.jpg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/40442406-0d2b-4096-9cf0-33bfa123075d/DSCF3875.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/50841154-05e2-416b-9e57-48a9ab941321/IMG_9329.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/6f2447c7-ed78-416b-9642-d5dc4916e0ec/DSCF3818.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/739a4a7f-5038-4a96-a09c-8625c3024e25/IMG_1684.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/78537a99-1d0c-4474-9571-62638a75fea7/image00007.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/795d1b59-837b-4fa8-bc73-54242dcf46a4/IMG_1719.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;ImageObject&quot;,
+          &quot;contentUrl&quot;: &quot;https://images.squarespace-cdn.com/content/v1/5efa1c69b4bc435e60a1657c/83e09afd-694c-458c-abd9-73dc59bd3aba/IMG_0916+2.jpeg&quot;,
+          &quot;creditText&quot;: &quot;Shakti Rock Gym&quot;,
+          &quot;copyrightHolder&quot;: {
+            &quot;@type&quot;: &quot;Organization&quot;,
+            &quot;@id&quot;: &quot;https://shaktirockgym.com/#org&quot;,
+            &quot;name&quot;: &quot;Shakti Rock Gym&quot;
+          }
+        }
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 1,
+          &quot;name&quot;: &quot;Accueil&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 2,
+          &quot;name&quot;: &quot;Découvrir&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/faq&quot;
+        },
+        {
+          &quot;@type&quot;: &quot;ListItem&quot;,
+          &quot;position&quot;: 3,
+          &quot;name&quot;: &quot;Photos&quot;,
+          &quot;item&quot;: &quot;https://shaktirockgym.com/photos&quot;
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+</details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Non vérifié faute d'accès : fiche Google Business, Search Console et Google Analytics.</p>
+  <p>Préparé par Oli Bolduc, décembre 2026. Photos : Shakti Rock Gym.</p>
+</div></footer>
+
+<script>
+for(const b of document.querySelectorAll('[data-copy]')){
+  b.addEventListener('click',async()=>{
+    const el=document.getElementById(b.dataset.copy),o=b.nextElementSibling;
+    try{await navigator.clipboard.writeText(el.textContent);o.textContent='Copié'}
+    catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);o.textContent='Sélectionné : Cmd+C pour copier'}
+    setTimeout(()=>o.textContent='',2500)
+  })
+}
+</script>
+</body>
+</html>
