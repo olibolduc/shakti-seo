@@ -83,10 +83,15 @@ section + section{padding-top:0}
 .stat span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
 
 ol.fix{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:0;border-top:2px solid var(--ink)}
-ol.fix li{counter-increment:f;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 20px;padding:26px 0;border-bottom:1px solid var(--line)}
-ol.fix li::before{content:counter(f,decimal-leading-zero);font:800 30px/1 var(--display);font-stretch:112%;color:var(--red);grid-row:span 2}
-ol.fix strong{font-size:19px;font-weight:600}
-ol.fix p{margin:0;color:var(--muted)}
+ol.fix > li{counter-increment:f;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 20px;padding:26px 0;border-bottom:1px solid var(--line)}
+ol.fix > li::before{content:counter(f,decimal-leading-zero);font:800 30px/1 var(--display);font-stretch:112%;color:var(--red)}
+ol.fix strong{font-size:19px;font-weight:600;display:block;margin-bottom:6px}
+ol.fix li > div p{margin:0 0 .6em}
+ul.steps{margin:.4em 0 0;padding-left:1.1em;color:var(--ink)}ul.steps li{margin:.35em 0}ul.steps li::marker{color:var(--red)}
+ol.how{margin:0 0 1.2em;padding-left:1.3em}ol.how li{margin:.45em 0;padding-left:.2em}ol.how li::marker{font-weight:700;color:var(--red)}
+#titres > .wrap > p{margin-bottom:24px}
+.box p{color:var(--muted)}
+ol.fix p{color:var(--muted)}
 
 table{width:100%;border-collapse:collapse;background:var(--surface);font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -137,8 +142,8 @@ footer p{margin:0 0 .4em}
 @media (max-width:600px){
   body{font-size:16px}
   .stats{grid-template-columns:minmax(0,1fr)}
-  ol.fix li{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}
-  ol.fix li::before{font-size:22px}
+  ol.fix > li{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}
+  ol.fix > li::before{font-size:22px}
   table thead{display:none}
   table tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}
   table td{border:0;padding:3px 14px}
@@ -157,91 +162,112 @@ footer p{margin:0 0 .4em}
   <div class="hero-text" data-enter>
     <p class="eyebrow">shaktirockgym.com · Décembre 2026</p>
     <h1>Mini audit SEO</h1>
-    <p class="lede">Analyse des 16 pages du site Squarespace, faite le 6 décembre 2026 : ce qu'il faut corriger en premier, puis 12 blocs de données structurées prêts à coller.</p>
-    <a class="btn" href="#snippets">Voir les 12 blocs à coller <span class="arr" aria-hidden="true">↓</span></a>
+    <p class="lede">Les 16 pages du site ont été passées en revue le 6 décembre 2026. Voici les corrections à faire dans Squarespace, puis le code à ajouter pour que Google comprenne mieux le gym : adresse, heures, tarifs, cours.</p>
+    <a class="btn" href="#corriger">Voir les corrections <span class="arr" aria-hidden="true">↓</span></a>
   </div>
   <div class="hero-photo"><img src="img/mur.jpg" alt="Une grimpeuse sur le mur de bloc du Shakti, observée par d'autres grimpeurs" width="1500" height="844" fetchpriority="high"></div>
 </header>
 
 <nav class="nav" aria-label="Sections"><div class="wrap">
-  <a href="#bref">En bref</a><a href="#corriger">À corriger d'abord</a><a href="#titres">Titres et descriptions</a><a href="#structure">Structure et images</a><a href="#indexation">Indexation et vitesse</a><a href="#snippets">Rich snippets</a>
+  <a href="#bref">En bref</a><a href="#corriger">À corriger d'abord</a><a href="#titres">Titres dans Google</a><a href="#pages">Titres et photos des pages</a><a href="#google">Visibilité et vitesse</a><a href="#snippets">Code à ajouter</a>
 </div></nav>
 
 <main>
 <section id="bref"><div class="wrap">
   <h2>Le site en quatre chiffres</h2>
   <div class="stats">
-    <div class="stat" style="--c:var(--grn)"><b>100</b><span>Score SEO Lighthouse sur mobile. Titres, liens et indexation de base sont en ordre.</span></div>
-    <div class="stat" style="--c:var(--red)"><b>2</b><span>Infos qui se contredisent sur le site : les heures et le code postal.</span></div>
-    <div class="stat" style="--c:var(--yel)"><b>130</b><span>Images sans texte alternatif, dont 42 des 44 de la page Photos.</span></div>
-    <div class="stat" style="--c:var(--yel)"><b>3,1 s</b><span>Pour afficher le contenu principal sur mobile. La cible est sous 2,5 s.</span></div>
+    <div class="stat" style="--c:var(--grn)"><b>100</b><span>Note sur 100 que l'outil de test de Google donne aux bases du référencement. Rien à faire de ce côté.</span></div>
+    <div class="stat" style="--c:var(--red)"><b>2</b><span>Infos qui ne sont pas les mêmes partout sur le site : les heures d'ouverture et le code postal.</span></div>
+    <div class="stat" style="--c:var(--yel)"><b>130</b><span>Photos sans description. Google ne peut pas savoir ce qu'elles montrent.</span></div>
+    <div class="stat" style="--c:var(--yel)"><b>3,1 s</b><span>Temps d'affichage de la page d'accueil sur un cellulaire. Google recommande moins de 2,5 s.</span></div>
   </div>
 </div></section>
 
 <section id="corriger"><div class="wrap">
   <h2>À corriger d'abord (environ 15 min)</h2>
   <ol class="fix">
-    <li><strong>Deux horaires différents</strong><p>Le pied de page dit lundi au vendredi de 8 h à 22 h, et fin de semaine de 10 h à 20 h. Les informations d'entreprise de Squarespace, que Google lit, disent lundi au vendredi de 10 h à 22 h, samedi de 10 h à 20 h et dimanche de 12 h à 20 h. Il faut confirmer le bon horaire et le mettre partout, fiche Google comprise. En attendant, les blocs suivent le pied de page.</p></li>
-    <li><strong>Deux codes postaux</strong><p>Le pied de page donne H2T 1B4, les informations d'entreprise H2T 1Y1, et les annuaires en ligne en ont trois autres. À vérifier auprès de Postes Canada. Les blocs utilisent H2T 1B4 ; si c'est l'autre, il faut le changer dans le bloc 00.</p></li>
-    <li><strong>Une faute dans le menu de toutes les pages</strong><p>« Remplissez le décharge » devrait être « Remplissez la décharge ».</p></li>
-    <li><strong>L'expérience de Guillaume Raymond</strong><p>L'accueil parle de 13 ans, la page Entraînements de 15 ans. Il faut choisir un chiffre.</p></li>
+    <li><div><strong>Mettre le même horaire partout</strong>
+      <p>Le site affiche deux horaires. Le pied de page dit : lundi au vendredi de 8 h à 22 h, samedi et dimanche de 10 h à 20 h. Les réglages de Squarespace, que Google lit, disent : lundi au vendredi de 10 h à 22 h, samedi de 10 h à 20 h, dimanche de 12 h à 20 h.</p>
+      <ul class="steps">
+        <li>Choisir le bon horaire.</li>
+        <li>Le corriger dans le pied de page du site, dans Squarespace (Paramètres &gt; Informations sur l'entreprise) et sur la fiche Google du gym.</li>
+        <li>Si le bon horaire n'est pas celui du pied de page, prévenir Oli : il ajustera le code de la section Code à ajouter.</li>
+      </ul></div></li>
+    <li><div><strong>Corriger le code postal dans Squarespace</strong>
+      <p>Le bon code postal pour le 175, rue Saint-Viateur Est est H2T 1B4. C'est celui du pied de page. Les réglages de Squarespace ont H2T 1Y1, qui est le code d'un voisin.</p>
+      <ul class="steps">
+        <li>Dans Squarespace : Paramètres &gt; Informations sur l'entreprise. Remplacer H2T 1Y1 par H2T 1B4.</li>
+        <li>Vérifier que la fiche Google du gym a aussi H2T 1B4.</li>
+      </ul></div></li>
+    <li><div><strong>Corriger une faute dans le menu</strong>
+      <p>Le menu de toutes les pages dit « Remplissez le décharge ». Il faut écrire « Remplissez la décharge ». Dans Squarespace : Pages, cliquer sur ce lien du menu et corriger son nom.</p></div></li>
+    <li><div><strong>Choisir un seul nombre d'années pour Guillaume Raymond</strong>
+      <p>L'accueil dit qu'il a 13 ans d'expérience, la page Entraînements dit 15 ans. Mettre le bon nombre sur les deux pages.</p></div></li>
   </ol>
 </div></section>
 
 <section id="titres"><div class="wrap">
-  <h2>Titres et descriptions</h2>
-  <table><thead><tr><th>Page</th><th>Problème</th><th>Proposition</th></tr></thead><tbody>
-    <tr><td>Accueil</td><td data-l="Problème">Le titre est seulement « Shakti Rock Gym »</td><td data-l="Proposition">Shakti Rock Gym : centre d'escalade de bloc à Montréal (Mile End)</td></tr>
-    <tr><td>Première visite</td><td data-l="Problème">Pas de description</td><td data-l="Proposition">Première visite au Shakti : aucune réservation ni expérience requise. Quoi apporter, sécurité, installations et semaine illimitée à 30 $.</td></tr>
-    <tr><td>Cartes-cadeaux</td><td data-l="Problème">Pas de description</td><td data-l="Proposition">Cartes-cadeaux Shakti Rock Gym envoyées par courriel tout de suite, valables sur tout, sans date d'expiration.</td></tr>
-    <tr><td>Tarifs</td><td data-l="Problème">Description qui mélange le français et l'anglais</td><td data-l="Proposition">Prix des entrées, cartes de 10 entrées, abonnements et locations. Semaine illimitée à 30 $, entrée lève-tôt à 13,05 $.</td></tr>
-    <tr><td>Enfants, Club</td><td data-l="Problème">Le nom apparaît deux fois : « | Shakti Rock Gym | Shakti Rock Gym »</td><td data-l="Proposition">Retirer « | Shakti Rock Gym » du titre SEO, Squarespace l'ajoute déjà</td></tr>
-    <tr><td>Blog</td><td data-l="Problème">Titre « Blog 1 », pas de description</td><td data-l="Proposition">Blog : Shakti Rock Gym, avec une description pour chaque article</td></tr>
-    <tr><td>Photos</td><td data-l="Problème">Titre « photos » en minuscule</td><td data-l="Proposition">Photos du gym</td></tr>
+  <h2>Titres dans Google</h2>
+  <p>Chaque page a un titre et une courte description que Google montre dans ses résultats de recherche. Pour les changer dans Squarespace : Pages, survoler la page, cliquer sur l'engrenage, onglet SEO. Copier le texte de la colonne « À mettre ».</p>
+  <table><thead><tr><th>Page</th><th>Ce qui ne va pas</th><th>À mettre</th></tr></thead><tbody>
+    <tr><td>Accueil</td><td data-l="Ce qui ne va pas">Le titre dit seulement « Shakti Rock Gym »</td><td data-l="À mettre">Titre : Shakti Rock Gym : centre d'escalade de bloc à Montréal (Mile End)</td></tr>
+    <tr><td>Première visite</td><td data-l="Ce qui ne va pas">Pas de description</td><td data-l="À mettre">Description : Première visite au Shakti : aucune réservation ni expérience requise. Quoi apporter, sécurité, installations et semaine illimitée à 30 $.</td></tr>
+    <tr><td>Cartes-cadeaux</td><td data-l="Ce qui ne va pas">Pas de description</td><td data-l="À mettre">Description : Cartes-cadeaux Shakti Rock Gym envoyées par courriel tout de suite, valables sur tout, sans date d'expiration.</td></tr>
+    <tr><td>Tarifs</td><td data-l="Ce qui ne va pas">La description mélange le français et l'anglais</td><td data-l="À mettre">Description : Prix des entrées, cartes de 10 entrées, abonnements et locations. Semaine illimitée à 30 $, entrée lève-tôt à 13,05 $.</td></tr>
+    <tr><td>Enfants, Club</td><td data-l="Ce qui ne va pas">Le nom du gym apparaît deux fois dans le titre</td><td data-l="À mettre">Enlever « | Shakti Rock Gym » à la fin du titre. Squarespace l'ajoute déjà tout seul.</td></tr>
+    <tr><td>Blog</td><td data-l="Ce qui ne va pas">Le titre est « Blog 1 » et il n'y a pas de description</td><td data-l="À mettre">Titre : Blog. Ajouter aussi une phrase de description à chaque article.</td></tr>
+    <tr><td>Photos</td><td data-l="Ce qui ne va pas">Le titre est « photos », sans majuscule</td><td data-l="À mettre">Titre : Photos du gym</td></tr>
   </tbody></table>
 </div></section>
 
-<section id="structure"><div class="wrap">
-  <h2>Structure et images</h2>
+<section id="pages"><div class="wrap">
+  <h2>Titres et photos des pages</h2>
   <div class="grid2">
-    <div class="box"><h3>Titres de page (H1)</h3><ul>
-      <li>Les pages À propos, Cartes-cadeaux et Boutique n'ont pas de H1. Il faut passer leur titre principal en Titre 1.</li>
-      <li>L'accueil a 3 H1, Tarifs en a 5, et le Calendrier en a plusieurs. On en garde un et on passe les autres en Titre 2.</li>
-      <li>Les témoignages de l'accueil sont des H2. Ils devraient être des citations.</li></ul></div>
-    <div class="box"><h3>Images</h3><ul>
-      <li>130 images n'ont pas de texte alternatif : 42 sur 44 dans Photos, 43 sur 45 dans Calendrier, 12 sur 14 sur l'accueil et 9 sur 11 dans Boutique.</li>
-      <li>Une description courte et concrète suffit, par exemple « Grimpeuse sur le mur de fissures du Shakti ».</li></ul></div>
+    <div class="box"><h3>Un seul grand titre par page</h3>
+      <p>Google repère le sujet d'une page grâce à son grand titre, le style « Titre 1 » de Squarespace. Chaque page devrait en avoir un, et un seul. Pour changer le style : cliquer dans le texte, le sélectionner, puis choisir le style dans la barre d'outils.</p>
+      <ul>
+      <li>À propos, Cartes-cadeaux et Boutique : mettre le titre du haut de la page en Titre 1.</li>
+      <li>Accueil, Tarifs et Calendrier : garder un seul Titre 1 et passer les autres en Titre 2.</li>
+      <li>Accueil : mettre les témoignages en style Citation plutôt qu'en titre.</li></ul></div>
+    <div class="box"><h3>Décrire les photos</h3>
+      <p>130 photos n'ont pas de description, surtout dans Photos (42), Calendrier (43), l'accueil (12) et Boutique (9). Cette description aide Google et les personnes aveugles.</p>
+      <ul>
+      <li>Dans Squarespace : cliquer sur la photo, puis Modifier, et remplir le champ de description (texte alternatif).</li>
+      <li>Quelques mots sur ce qu'on voit suffisent, par exemple « Grimpeuse sur le mur de fissures du Shakti ».</li></ul></div>
   </div>
 </div></section>
 
-<section id="indexation"><div class="wrap">
-  <h2>Indexation et vitesse</h2>
+<section id="google"><div class="wrap">
+  <h2>Visibilité et vitesse</h2>
   <div class="grid2">
-    <div class="box"><h3>Indexation</h3><ul>
-      <li><strong>Google ne voit pas la version anglaise.</strong> Weglot traduit dans le navigateur, sans adresse anglaise (/en donne une erreur 404) ni balise hreflang. Si la clientèle anglophone compte, il faut activer le mode sous-répertoire de Weglot (adresses en /en/).</li>
-      <li><strong>Le sitemap est encombré.</strong> 57 des 67 adresses sont des événements, dont des pages « FERMÉ », des événements passés et des adresses illisibles. On supprime les événements passés et on donne une adresse lisible aux événements récurrents.</li>
-      <li>La page /accueil double la page d'accueil. Le canonical est bon, mais on peut supprimer la page si elle ne sert pas.</li>
-      <li>Le fichier robots.txt laisse entrer Google et les robots d'IA, comme prévu.</li></ul></div>
-    <div class="box"><h3>Vitesse (mobile simulé, 4G)</h3><ul>
-      <li>Le contenu principal s'affiche en 3,1 s, dont 2,9 s à attendre le rendu (scripts et polices Squarespace, carrousel, calendrier). Le serveur, lui, répond en 0,1 s.</li>
-      <li>Pour gagner du temps : alléger l'accueil et en retirer le bloc calendrier.</li>
-      <li>La mise en page reste stable (CLS 0,06). Accessibilité 94, bonnes pratiques 77.</li>
-      <li>Google n'a pas encore de mesures de vrais visiteurs Chrome pour ce site. Ces chiffres viennent d'un test simulé.</li></ul></div>
+    <div class="box"><h3>Ce que Google voit</h3><ul>
+      <li><strong>Google ne voit pas la version anglaise.</strong> Weglot traduit le site à l'écran, mais sans pages anglaises séparées que Google pourrait trouver. Si les clients anglophones comptent, il faut activer dans Weglot l'option qui crée des adresses en /en/. C'est un réglage technique : à confier à la personne qui s'occupe du site.</li>
+      <li><strong>Supprimer les vieux événements.</strong> La liste de pages que Squarespace envoie à Google contient surtout des événements passés ou fermés (57 sur 67). Dans le Calendrier de Squarespace, supprimer les événements passés.</li>
+      <li><strong>Une page en double.</strong> La page /accueil répète la page d'accueil. Si elle ne sert pas, la supprimer dans Pages.</li></ul></div>
+    <div class="box"><h3>Vitesse sur cellulaire</h3><ul>
+      <li>La page d'accueil met 3,1 secondes à s'afficher sur un cellulaire. Le serveur répond vite : c'est le contenu de la page qui ralentit, surtout le carrousel et le bloc calendrier.</li>
+      <li>Pour l'accélérer : retirer le bloc calendrier de la page d'accueil. Le lien Calendrier du menu y mène déjà.</li>
+      <li>La page ne saute pas pendant le chargement. Rien à faire de ce côté.</li></ul></div>
   </div>
 </div></section>
 
 <section id="snippets"><div class="wrap">
   <div class="snip-head">
     <div>
-      <h2>Rich snippets : 12 blocs à coller dans Squarespace</h2>
-      <p>Le site n'a pour l'instant que les blocs que Squarespace génère seul, avec une description vide et les heures en conflit. Le premier lot, fait en mai 2026, n'a jamais été installé. Ces 12 blocs le remplacent. Ils décrivent le gym, les tarifs, les cours, le club, la boutique, la FAQ, l'histoire et les photos, et sont tous reliés entre eux.</p>
-      <p class="note">Pas d'étoiles d'avis : Google ne les affiche pas quand une entreprise publie elle-même ses avis. La FAQ n'aura pas d'encadré dans les résultats de Google, qui le réserve aux sites gouvernementaux et de santé, mais Google AI Overviews, ChatGPT et Perplexity la lisent. Après l'installation, il faut aussi aligner Paramètres &gt; Informations sur l'entreprise sur le code global. L'injection de code n'est pas offerte sur le forfait Squarespace de base.</p>
+      <h2>Code à ajouter : 12 blocs à coller dans Squarespace</h2>
+      <p>Ce code ne se voit pas sur le site. Il décrit le gym à Google et aux assistants comme ChatGPT : adresse, heures, tarifs, cours, questions fréquentes. Google s'en sert pour montrer ces infos directement dans ses résultats.</p>
+      <ol class="how">
+        <li>Faire d'abord les corrections d'horaire et de code postal plus haut, pour que le site et le code disent la même chose.</li>
+        <li>Cliquer sur la ligne 00 ci-dessous pour l'ouvrir, puis sur Copier le code. Le coller dans Squarespace à l'endroit indiqué et enregistrer.</li>
+        <li>Refaire la même chose pour chaque ligne, de 01 à 11. Chaque bloc va sur sa propre page, indiquée au-dessus du bouton.</li>
+      </ol>
+      <p class="note">Si l'option Injection de code n'apparaît pas dans Squarespace, c'est que le forfait du site ne l'inclut pas. Il faut alors passer à un forfait supérieur.</p>
     </div>
     <figure><img src="img/grimpeuse.jpg" alt="Grimpeuse accrochée à une prise en dévers au Shakti" width="1000" height="1250" loading="lazy"></figure>
   </div>
 <details class="snip">
-<summary><span class="num">00</span><span class="sn">Code global</span><span class="sw">Le gym, l&#x27;organisation et le site</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Paramètres &gt; Site web &gt; Avancé &gt; Injection de code &gt; En-tête</p>
+<summary><span class="num">00</span><span class="sn">Code global</span><span class="sw">Le gym, l&#x27;entreprise et le site</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Paramètres &gt; Site web &gt; Avancé &gt; Injection de code. Coller dans la case En-tête, puis Enregistrer. Ce bloc vaut pour tout le site.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c0">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c0"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -417,8 +443,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">01</span><span class="sn">Accueil</span><span class="sw">La page d&#x27;accueil, reliée au gym</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">01</span><span class="sn">Accueil</span><span class="sw">La page d&#x27;accueil</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Accueil » (<code>/</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c1">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c1"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -455,8 +481,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">02</span><span class="sn">Tarifs</span><span class="sw">16 offres : entrées, cartes de 10, abonnements, locations</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/rates</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">02</span><span class="sn">Tarifs</span><span class="sw">Les 16 tarifs : entrées, cartes de 10, abonnements, locations</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Tarifs » (<code>/rates</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c2">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c2"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -722,7 +748,7 @@ footer p{margin:0 0 .4em}
 </details>
 <details class="snip">
 <summary><span class="num">03</span><span class="sn">Cartes-cadeaux</span><span class="sw">Les 5 questions sur les cartes-cadeaux</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/cartes-cadeau</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Cartes-cadeaux » (<code>/cartes-cadeau</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c3">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c3"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -818,7 +844,7 @@ footer p{margin:0 0 .4em}
 </details>
 <details class="snip">
 <summary><span class="num">04</span><span class="sn">Cours</span><span class="sw">Le cours privé à 55 $ et les 3 entraîneuses</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-classes</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Cours » (<code>/climbing-classes</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c4">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c4"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -970,7 +996,7 @@ footer p{margin:0 0 .4em}
 </details>
 <details class="snip">
 <summary><span class="num">05</span><span class="sn">Entraînements</span><span class="sw">Le coaching avec Guillaume Raymond</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-training</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Entraînements » (<code>/climbing-training</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c5">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c5"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -1051,8 +1077,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">06</span><span class="sn">Enfants</span><span class="sw">2 groupes, leurs horaires, 384 $ la session</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-for-kids</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">06</span><span class="sn">Enfants</span><span class="sw">Les 2 groupes, leurs horaires et le prix</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Enfants » (<code>/climbing-for-kids</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c6">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c6"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -1226,8 +1252,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">07</span><span class="sn">Club de compétition</span><span class="sw">La saison 2026-2027, complète</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/clubescalade</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">07</span><span class="sn">Club de compétition</span><span class="sw">La saison 2026-2027</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Club de compétition » (<code>/clubescalade</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c7">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c7"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -1383,7 +1409,7 @@ footer p{margin:0 0 .4em}
 </details>
 <details class="snip">
 <summary><span class="num">08</span><span class="sn">Boutique</span><span class="sw">Les produits et les prix affichés</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/climbing-gear</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Boutique » (<code>/climbing-gear</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c8">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c8"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -1562,8 +1588,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">09</span><span class="sn">Première visite</span><span class="sw">Les 9 questions de la FAQ</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/faq</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">09</span><span class="sn">Première visite</span><span class="sw">Les 9 questions fréquentes</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Première visite » (<code>/faq</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c9">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c9"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -1696,8 +1722,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">10</span><span class="sn">Notre histoire</span><span class="sw">Les fondateurs, 2012, les valeurs</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/about-us</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">10</span><span class="sn">Notre histoire</span><span class="sw">Les fondateurs, l&#x27;année d&#x27;ouverture, les valeurs</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Notre histoire » (<code>/about-us</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c10">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c10"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -1767,8 +1793,8 @@ footer p{margin:0 0 .4em}
 &lt;/script&gt;</code></pre></div>
 </details>
 <details class="snip">
-<summary><span class="num">11</span><span class="sn">Photos</span><span class="sw">La galerie de 20 photos</span><span class="chev" aria-hidden="true"></span></summary>
-<div class="snip-body"><p class="where">Où coller : Engrenage de la page <code>/photos</code> &gt; Avancé &gt; Injection de code dans l'en-tête de page</p>
+<summary><span class="num">11</span><span class="sn">Photos</span><span class="sw">La galerie de photos</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="snip-body"><p class="where">Dans Squarespace : Pages, survoler la page « Photos » (<code>/photos</code>), cliquer sur l'engrenage, puis Avancé &gt; Injection de code de la page. Coller, puis Enregistrer.</p>
 <div class="bar"><button type="button" class="btn" data-copy="c11">Copier le code</button><span class="ok" aria-live="polite"></span></div>
 <pre id="c11"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
 {
@@ -2028,7 +2054,7 @@ footer p{margin:0 0 .4em}
 </main>
 
 <footer><div class="wrap">
-  <p>Non vérifié faute d'accès : fiche Google Business, Search Console et Google Analytics.</p>
+  <p>Pas vérifié faute d'accès : la fiche Google du gym, Google Search Console et Google Analytics.</p>
   <p>Préparé par Oli Bolduc, décembre 2026. Photos : Shakti Rock Gym.</p>
 </div></footer>
 
